@@ -58,6 +58,8 @@ You can override the postback URL per-campaign by setting `directApply.webhookUr
 
 The webhook delivers a JSON payload with the candidate's application data, questionnaire answers, and attachment metadata. Top-level fields include `requestId`, `campaignId`, `productId`, `payload`, and `type`.
 
+For a campaign that VONQ created from your job feed, the webhook also carries `externalJobId`: the id of that job in your feed. Use it to match the application to your job, since you did not order the campaign yourself and do not hold its `campaignId`. It is left out for campaigns you order through the API.
+
 Key payload fields: `source` (job board identifier), `formattedName`, `questions` (questionnaire answers), `attachments` (file metadata with `filename` and `type`).
 
 <!-- theme: warning -->

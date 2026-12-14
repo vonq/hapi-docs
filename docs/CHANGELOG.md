@@ -7,6 +7,18 @@ category: resources
 
 # Changelog
 
+## 2026-12-14
+### Fixed
+- `orderedProductsSpecs[].jobBoardLink` on `GET /campaigns` and `GET /campaigns/{campaignId}` is no longer declared `format: uri`. The value is free text: usually a link to the job ad or the job board's homepage, but it can be empty or text that is not a URL, and links longer than 1024 characters are cut off. Generated clients that validated it as a URI failed on these values; treat it as a string and check it is a URL before linking to it.
+
+## 2026-12-04
+### Changed
+- `settings.allow_duplicate_applies` on `POST /v3/screening/jobs/` now defaults to `false`. It controls whether the same candidate (same CV) can apply more than once through the job's public screening URL (`job_screening_url`). Send `true` to keep accepting repeat applications there. Applications sent through `POST /v3/screening/jobs/{job_id}/applications/` are not deduplicated. Applies to new jobs only.
+
+## 2026-12-03
+### Added
+- `externalJobId` on the Direct Apply webhook, for a campaign VONQ created from your job feed: the id of the job in your feed, so you can match the application to your job. It is on the application and on each separately sent file, and is left out for campaigns you order through the API. See [Direct Apply Webhooks](guides/10-direct-apply/webhooks.md#payload-structure).
+
 ## 2026-11-25
 ### Added
 - [Recipe: Batch Ordering](recipes/10-batch-ordering.md): promote several jobs at once from your ATS. One order per job, each validated, placed in one call where all are created or none is, then followed and taken offline with one batch id. Covers when to offer it, mapping results and errors back to jobs by position, recovering from timeouts, prefilling each job with SmartFill, copying requirement answers between jobs, and test scenarios `BAT-01` to `BAT-12`.
@@ -205,7 +217,7 @@ category: resources
 
 ## 2026-04-10
 ### Added
-- Initial publication of the **v2 API schema** (HTP-3096) at `schema/build/public.json` (OpenAPI 3.0.3, ~71 paths, ~228 component schemas). Endpoint coverage now includes:
+- Initial publication of the **v2 API schema** at `schema/build/public.json` (OpenAPI 3.0.3, ~71 paths, ~228 component schemas). Endpoint coverage now includes:
   - **Campaigns** - listing, retrieval, ordering, status, editing, cancellation, product-cancellation, and validation (`/campaigns`, `/campaigns/{campaignId}`, `/campaigns/order`, `/campaigns/{campaignId}/edit`, `/campaigns/{campaignId}/cancellation`, `/campaigns/{campaignId}/product_cancellation`, `/campaigns/{campaignId}/status`, `/campaigns/validate-*`)
   - **Contracts** - CRUD, listing, multiple, posting requirements, contract groups (`/contracts/...`, `/igb/contracts/groups/...`)
   - **Products** - search, single, multiple, specs, facet options, delivery time, channel MOCs, taxonomy filters (`/products/...`, `/products/channels/mocs/...`)
