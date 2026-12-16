@@ -167,7 +167,7 @@ sequenceDiagram
 
 <!-- theme: warning -->
 > ### Duplicate Applications
-> When `allow_duplicate_applies` is `false` on a job, submitting a second application from the same candidate returns `400`. The default is `true`.
+> When `allow_duplicate_applies` is `false` on a job, the same candidate (same CV) cannot apply a second time through the job's public screening URL (`job_screening_url`). Applications your ATS sends through `POST /v3/screening/jobs/{job_id}/applications/` are not deduplicated, so your ATS is responsible for preventing those. The default is `false`; set it to `true` when creating the job to accept repeat applications through the screening URL.
 
 <!-- theme: warning -->
 > ### Partial Results on Timeout

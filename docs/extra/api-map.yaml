@@ -376,7 +376,7 @@ workflows:
       product: "in progress → online → offline  OR  in progress → not processed (permanent failure)"
     key_fields:
       - "orderedProductsSpecs[].status-per-product status"
-      - "orderedProductsSpecs[].jobBoardLink-URL to live posting (null until online)"
+      - "orderedProductsSpecs[].jobBoardLink-link to the posting or board homepage; free text, may be null, empty or not a URL, max 1024 chars"
       - "orderedProductsSpecs[].deliveredOn-when posting went live"
       - "postings[].clicks-click count per product"
       - "isEditable-whether campaign can be edited"

@@ -3006,6 +3006,10 @@
           "campaignId": {
             "type": "string"
           },
+          "externalJobId": {
+            "description": "The job's id in your job feed. Sent only for a campaign VONQ created from your feed.",
+            "type": "string"
+          },
           "payload": {
             "allOf": [
               {
@@ -3048,6 +3052,10 @@
           },
           "contentType": {
             "nullable": true,
+            "type": "string"
+          },
+          "externalJobId": {
+            "description": "The job's id in your job feed. Sent only for a campaign VONQ created from your feed.",
             "type": "string"
           },
           "filename": {
@@ -4558,9 +4566,9 @@
             "$ref": "#/components/schemas/HAPIDuration"
           },
           "jobBoardLink": {
-            "description": "Link to the job ad on the channel. Sometimes this link is not available from a job board, then the product homepage is returned.",
+            "description": "Link to the job ad on the job board. When the board returns no link, the homepage of the product or job board is returned instead. Free text, not validated as a URI: it can be empty, a bare domain or other text that is not a URL, and it is at most 1024 characters, so a longer link is cut off. Check that it is a URL before using it as a link.",
             "example": "http://job.ad.com/software-developer",
-            "format": "uri",
+            "maxLength": 1024,
             "nullable": true,
             "type": "string"
           },
@@ -9354,7 +9362,7 @@
       "ScreeningJobSettings": {
         "properties": {
           "allow_duplicate_applies": {
-            "default": true,
+            "default": false,
             "type": "boolean"
           },
           "allow_public_applications": {
@@ -9403,7 +9411,7 @@
       "ScreeningJobSettingsRequest": {
         "properties": {
           "allow_duplicate_applies": {
-            "default": true,
+            "default": false,
             "type": "boolean"
           },
           "allow_public_applications": {

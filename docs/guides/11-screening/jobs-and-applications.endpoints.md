@@ -43,7 +43,7 @@ For results pushed to your system, see [Screening webhooks](./webhooks.md#openap
 | `settings.duration_days` | integer | No | Days the screening job stays active before it expires (1–365, default 60) |
 | `settings.allow_public_applications` | boolean | No | Enable `job_screening_url` for HAPI-collected pattern (default `true`) |
 | `settings.skip_phone_validation` | boolean | No | Skip country code validation on phone numbers (default `true`) |
-| `settings.allow_duplicate_applies` | boolean | No | Allow same candidate to apply multiple times (default `true`) |
+| `settings.allow_duplicate_applies` | boolean | No | Allow the same candidate (same CV) to apply more than once through `job_screening_url` (default `false`) |
 | `settings.knockout_difficulty` | string | No | How many knockout questions the AI may ask each candidate: `quick` (up to 1, default), `medium` (up to 3) or `comprehensive` (up to 5) |
 | `settings.interview_difficulty` | string | No | Which interview question set the interview agent asks: `EASY`, `MEDIUM` (default) or `HARD` |
 | `metadata` | object | No | Custom key-value pairs (max 50 keys, 255 chars per value) |
@@ -640,7 +640,7 @@ Content-Type: application/pdf
 
 | Status | Cause |
 |--------|-------|
-| `400` | Missing required field, filename mismatch between `attachments` and files, or `allow_duplicate_applies` is `false` and candidate already applied |
+| `400` | Missing required field, or filename mismatch between `attachments` and files |
 | `404` | Job not found or has been deleted |
 | `413` | Remote file exceeds 10 MB |
 | `504` | Remote file download timed out (10-second limit) |
